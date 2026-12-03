@@ -1,0 +1,654 @@
+<html>
+<head>
+    <title>Rohan MN - Personal Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- CSS Styling -->
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            color: #333;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #24476b;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px 22px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: #1684d8;
+        }
+
+        .page {
+            display: none;
+            width: 85%;
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #ccc;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            color: #17365d;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1684d8;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #24476b;
+            margin: 15px 0;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        /* HOME */
+
+        .home-content {
+            text-align: center;
+            padding: 65px 15px;
+        }
+
+        .home-content h2 {
+            font-size: 35px;
+            border: none;
+        }
+
+        .home-content span {
+            color: #1684d8;
+        }
+
+        .home-content button {
+            background: #17365d;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            margin: 15px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .home-content button:hover {
+            background: #1684d8;
+        }
+
+        /* RESUME */
+
+        .resume-layout {
+            display: grid;
+            grid-template-columns: 32% 68%;
+        }
+
+        .sidebar {
+            background: #eaf1f8;
+            padding: 25px;
+            color: #17365d;
+        }
+
+        .profile {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #17365d;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            margin: 10px auto 20px;
+        }
+
+        .sidebar h3 {
+            border-bottom: 2px solid #1684d8;
+            padding-bottom: 8px;
+        }
+
+        .main-content {
+            padding: 25px;
+        }
+
+        .main-content section {
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        .skill {
+            background: #cbd7e4;
+            height: 9px;
+            margin: 8px 0 15px;
+            border-radius: 10px;
+        }
+
+        .skill div {
+            background: #1684d8;
+            height: 9px;
+            border-radius: 10px;
+        }
+
+        /* BIO-DATA */
+
+        .biodata-table th {
+            width: 35%;
+            background: #eaf1f8;
+            color: #17365d;
+        }
+
+        .biodata-table td {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 700px) {
+
+            .page {
+                width: 95%;
+                padding: 15px;
+            }
+
+            .resume-layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav button {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .main-content {
+                padding: 10px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>ROHAN MN</h1>
+    <p>Computer Science Engineering Student</p>
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <button class="active" onclick="showPage('home',this)">
+        Home
+    </button>
+
+    <button onclick="showPage('resume',this)">
+        Resume
+    </button>
+
+    <button onclick="showPage('biodata',this)">
+        Bio-data
+    </button>
+
+</nav>
+
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+    <div class="home-content">
+
+        <h2>Hello! I'm <span>Rohan MN</span></h2>
+
+        <h3>Computer Science Engineering Student</h3>
+
+        <p>
+            I am currently pursuing B.Tech in Computer Science
+            and Engineering at Vivekananda College of Engineering
+            and Technology.
+
+            I am interested in programming, technology,
+            physical fitness and learning new skills.
+        </p>
+
+        <button onclick="showPage('resume')">
+            View Resume
+        </button>
+
+        <button onclick="showPage('biodata')">
+            View Bio-data
+        </button>
+
+        <br><br>
+
+        <button onclick="showMessage()">
+            Click Here
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+
+<!-- RESUME PAGE -->
+
+<div id="resume" class="page">
+
+    <h2>MY RESUME</h2>
+
+    <div class="resume-layout">
+
+        <!-- LEFT SECTION -->
+
+        <div class="sidebar">
+
+            <div class="profile">👤</div>
+
+            <h3>Rohan MN</h3>
+
+            <p>Computer Science Engineering Student</p>
+
+            <h3>Contact Details</h3>
+
+            <p>Email: rohanmanjandra@gmail.com</p>
+
+            <p>Phone: 9008090775</p>
+
+            <p>Location: Kodagu, Karnataka</p>
+
+            <h3>Technical Skills</h3>
+
+            <p>C Programming</p>
+            <div class="skill">
+                <div style="width:75%"></div>
+            </div>
+
+            <p>C++ Programming</p>
+            <div class="skill">
+                <div style="width:75%"></div>
+            </div>
+
+            <h3>Personal Strengths</h3>
+
+            <ul>
+                <li>Physical Fitness</li>
+                <li>Discipline</li>
+                <li>Responsibility</li>
+                <li>Teamwork</li>
+                <li>Willingness to Learn</li>
+            </ul>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="main-content">
+
+            <section>
+
+                <h3>Career Objective</h3>
+
+                <p>
+                    To build a successful career in the field of
+                    Computer Science and Engineering by developing
+                    my technical knowledge, improving my programming
+                    skills and contributing positively to an
+                    organization.
+                </p>
+
+            </section>
+
+
+            <section>
+
+                <h3>Educational Qualification</h3>
+
+                <table>
+
+                    <tr>
+                        <th>Qualification</th>
+                        <th>Institution</th>
+                        <th>Year</th>
+                    </tr>
+
+                    <tr>
+                        <td>B.Tech CSE</td>
+                        <td>Vivekananda College of Engineering and Technology</td>
+                        <td>2028 (Expected)</td>
+                    </tr>
+
+                    <tr>
+                        <td>PUC</td>
+                        <td>Vivekananda Pre-University College, Puttur</td>
+                        <td>2022</td>
+                    </tr>
+
+                    <tr>
+                        <td>SSLC</td>
+                        <td>St. Mary's School</td>
+                        <td>2024</td>
+                    </tr>
+
+                </table>
+
+            </section>
+
+
+            <section>
+
+                <h3>Academic Projects</h3>
+
+                <h4>1. Online Examination System</h4>
+
+                <p>
+                    Developed an Online Examination System using
+                    HTML, CSS, JavaScript, Python Flask and MySQL.
+                    The project helps conduct online examinations
+                    and manage student examination records.
+                </p>
+
+                <h4>2. Electronic Memory Sequence Game</h4>
+
+                <p>
+                    Developed an electronic memory sequence game
+                    that focuses on remembering and repeating
+                    sequences. The project demonstrates memory,
+                    logical thinking and programming concepts.
+                </p>
+
+            </section>
+
+
+            <section>
+
+                <h3>Programming Skills</h3>
+
+                <ul>
+                    <li>C Programming</li>
+                    <li>C++ Programming</li>
+                </ul>
+
+            </section>
+
+
+            <section>
+
+                <h3>Hobbies and Interests</h3>
+
+                <ul>
+                    <li>Physical Fitness and Exercise</li>
+                    <li>Learning New Technologies</li>
+                    <li>Exploring New Places</li>
+                    <li>Watching Movies and Anime</li>
+                </ul>
+
+            </section>
+
+
+            <section>
+
+                <h3>Declaration</h3>
+
+                <p>
+                    I hereby declare that the above information
+                    is true and correct to the best of my knowledge.
+                </p>
+
+                <p><b>Place:</b> Kodagu, Karnataka</p>
+
+                <p><b>Signature:</b> Rohan MN</p>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BIO-DATA PAGE -->
+
+<div id="biodata" class="page">
+
+    <h2>MY BIO-DATA</h2>
+
+    <h3>Personal Information</h3>
+
+    <table class="biodata-table">
+
+        <tr>
+            <th>Name</th>
+            <td>Rohan MN</td>
+        </tr>
+
+        <tr>
+            <th>Date of Birth</th>
+            <td>23 January 2006</td>
+        </tr>
+
+        <tr>
+            <th>Gender</th>
+            <td>Male</td>
+        </tr>
+
+        <tr>
+            <th>Nationality</th>
+            <td>Indian</td>
+        </tr>
+
+        <tr>
+            <th>Languages Known</th>
+            <td>Kannada, Hindi, English</td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td>
+                Yavakapadi Village and Post,
+                Madikeri Taluk, Kodagu, Karnataka
+            </td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td>rohanmanjandra@gmail.com</td>
+        </tr>
+
+        <tr>
+            <th>Phone</th>
+            <td>9008090775</td>
+        </tr>
+
+        <tr>
+            <th>Hobbies</th>
+            <td>Fitness, Technology, Travelling and Movies</td>
+        </tr>
+
+    </table>
+
+
+    <h3>Educational Details</h3>
+
+    <table>
+
+        <tr>
+            <th>Qualification</th>
+            <th>Institution</th>
+            <th>Details</th>
+        </tr>
+
+        <tr>
+            <td>B.Tech CSE</td>
+            <td>Vivekananda College of Engineering and Technology</td>
+            <td>5th Semester, Expected 2028</td>
+        </tr>
+
+        <tr>
+            <td>PUC</td>
+            <td>Vivekananda Pre-University College, Puttur</td>
+            <td>87%</td>
+        </tr>
+
+        <tr>
+            <td>SSLC</td>
+            <td>St. Mary's School</td>
+            <td>Completed</td>
+        </tr>
+
+    </table>
+
+
+    <h3>Personal Strengths</h3>
+
+    <ul>
+        <li>Physical Strength and Fitness</li>
+        <li>Discipline</li>
+        <li>Responsibility</li>
+        <li>Teamwork</li>
+    </ul>
+
+
+    <h3>Declaration</h3>
+
+    <p>
+        I hereby declare that all the information
+        provided above is true and correct to the
+        best of my knowledge.
+    </p>
+
+    <p><b>Place:</b> Kodagu, Karnataka</p>
+
+    <p><b>Date:</b> 03-12-2026</p>
+
+    <p><b>Signature:</b> Rohan MN</p>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Rohan MM | All Rights Reserved</p>
+</footer>
+
+
+<!-- JAVASCRIPT AND JQUERY -->
+
+<script>
+
+    function showPage(pageName, button) {
+
+        $(".page").removeClass("active");
+
+        $("#" + pageName).addClass("active");
+
+        $("nav button").removeClass("active");
+
+        if (button) {
+            $(button).addClass("active");
+        } else {
+            $("nav button").each(function() {
+                if ($(this).text().trim().toLowerCase() === pageName) {
+                    $(this).addClass("active");
+                }
+            });
+        }
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+    function showMessage() {
+
+        $("#message").text(
+            "Thank you for visiting my personal website!"
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
